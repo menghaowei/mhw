@@ -19,7 +19,7 @@ export const cv: CvSection[] = [
     zh: "教育与工作经历",
     en: "Education & employment",
     items: [
-      { when: "2026.11 — 至今", whenEn: "2026.11 — present", what: "长聘副教授", whatEn: "Associate Professor", where: "上海交通大学 药学院", whereEn: "School of Pharmacy, Shanghai Jiao Tong University" },
+      { when: "2026.11 — 至今", whenEn: "2026.11 — present", what: "长聘教轨副教授", whatEn: "Tenure-Track Associate Professor", where: "上海交通大学 药学院", whereEn: "School of Pharmacy, Shanghai Jiao Tong University" },
       { when: "2021.07 — 2026.10", whenEn: "2021.07 — 2026.10", what: "博士后", whatEn: "Postdoctoral Researcher", where: "北京大学 · 导师：伊成器 教授", whereEn: "Peking University · Advisor: Prof. Chengqi Yi" },
       { when: "2015.09 — 2021.06", whenEn: "2015.09 — 2021.06", what: "生物化学与分子生物学 博士", whatEn: "Ph.D., Biochemistry & Molecular Biology", where: "北京大学 · 导师：伊成器 教授", whereEn: "Peking University · Advisor: Prof. Chengqi Yi" },
       { when: "2011.09 — 2015.06", whenEn: "2011.09 — 2015.06", what: "生物技术 学士", whatEn: "B.S., Biotechnology", where: "西北农林科技大学", whereEn: "Northwest A&F University" },

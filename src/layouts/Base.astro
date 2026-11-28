@@ -14,8 +14,8 @@ const { lang, title, description, wide = false } = Astro.props;
 const zh = lang === "zh";
 const fullTitle = title === "" ? `${profile.nameZh} / ${profile.nameEn}` : `${title} · ${zh ? profile.nameZh : profile.nameEn}`;
 const desc = description ?? (zh
-  ? "孟浩巍，上海交通大学药学院长聘副教授。研究基因编辑器的精确性与安全性、脱氧核糖核酸碱基编辑与表观转录组。"
-  : "Haowei Meng is an associate professor at the School of Pharmacy, Shanghai Jiao Tong University, working on genome editing and epitranscriptomics.");
+  ? "孟浩巍，上海交通大学药学院长聘教轨副教授。研究基因编辑器的精确性与安全性、脱氧核糖核酸碱基编辑与表观转录组。"
+  : "Haowei Meng is a tenure-track associate professor at the School of Pharmacy, Shanghai Jiao Tong University, working on genome editing and epitranscriptomics.");
 const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://menghaowei.github.io").href;
 ---
 

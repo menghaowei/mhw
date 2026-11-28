@@ -97,20 +97,20 @@ h1, h2, h3 { font-weight: 620; letter-spacing: -0.015em; }
   letter-spacing: 0.02em;
 }
 
-.hero-main { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: var(--s-2); padding: var(--s-2) 0 0; }
+.hero-main { display: grid; grid-template-columns: minmax(0, 1fr) 116px; gap: var(--s-2); padding: var(--s-2) 0 0; }
 .hero-text { min-width: 0; }
 
 h1.name {
   font-family: var(--serif);
-  font-size: clamp(52px, 8.4vw, 104px);
+  font-size: clamp(40px, 4.6vw, 60px);
   line-height: 1.02;
   letter-spacing: -0.02em;
   font-weight: 600;
   margin: 0 0 14px;
 }
 
-.descriptor { font-family: var(--serif); font-size: var(--t-4); color: var(--fg); margin: 0 0 var(--s-1); }
-.bio { font-family: var(--serif); font-size: 17px; line-height: 1.85; color: var(--muted-2); max-width: 34em; margin: 0; }
+.descriptor { font-family: var(--serif); font-size: 19px; color: var(--fg); margin: 0 0 20px; }
+.bio { font-family: var(--serif); font-size: 16.5px; line-height: 1.85; color: var(--muted-2); max-width: 36em; margin: 0; }
 
 .portrait { margin: 8px 0 0; }
 .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0; display: block; }
@@ -349,3 +349,21 @@ h1.name {
 .endnote { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: var(--s-2); padding-top: var(--s-1); border-top: 1px solid var(--line); font-size: var(--t-2); color: var(--muted); }
 .endnote .btn { border-color: var(--fg); color: var(--fg); }
 .endnote .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ---------- research plates ---------- */
+
+.research { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: start; }
+.research-text h2 { font-family: var(--serif); font-size: var(--t-5); font-weight: 620; letter-spacing: -0.01em; margin: 0 0 18px; }
+.research-text p { font-size: var(--t-3); line-height: 1.85; color: var(--muted-2); max-width: 40em; margin: 0 0 14px; }
+.research-text .source-link { font-size: var(--t-2); margin-top: 18px; }
+
+.plate { margin: 0; }
+.plate-src { display: block; text-align: right; font-size: 11px; letter-spacing: 0.02em; color: var(--muted); padding-bottom: 8px; }
+.plate img { display: block; width: 100%; height: auto; }
+.plate.wide { margin-top: 56px; }
+
+@media (max-width: 900px) {
+  .research { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
+  .research .plate { max-width: 360px; }
+  .plate.wide { margin-top: var(--s-1); }
+}

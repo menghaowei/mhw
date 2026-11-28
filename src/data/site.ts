@@ -6,8 +6,8 @@ export type Lang = "zh" | "en";
 export const profile = {
   nameZh: "孟浩巍",
   nameEn: "Haowei Meng",
-  roleZh: "上海交通大学 药学院 · 长聘副教授",
-  roleEn: "Associate Professor, School of Pharmacy, Shanghai Jiao Tong University",
+  roleZh: "上海交通大学 药学院 · 长聘教轨副教授",
+  roleEn: "Tenure-Track Associate Professor, School of Pharmacy, Shanghai Jiao Tong University",
   email: "meng_howard@126.com",
   github: "https://github.com/menghaowei",
   zhihu: "https://www.zhihu.com/people/meng_howard",
