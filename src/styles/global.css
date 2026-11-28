@@ -98,10 +98,10 @@ h1, h2, h3 { font-weight: 620; letter-spacing: -0.015em; }
 .hero-protein .art {
   position: absolute;
   inset: 0 0 0 auto;
-  width: 58%;
+  width: 62%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  object-fit: contain;
+  object-position: right center;
   opacity: 0.98;
 }
 
