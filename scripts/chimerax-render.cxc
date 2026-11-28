@@ -1,0 +1,36 @@
+# ChimeraX 渲染 ABE8e 复合物（AlphaFold3 模型）
+# 用法：ChimeraX --exit --script scripts/chimerax-render.cxc
+# 或者直接在 ChimeraX GUI 里 File > Open 打开 .cxc 逐步执行
+# 输出：public/images/af3-abe8e-source.png（之后再转 webp）
+
+open cif_file/spcas9_d10a__abe8e-tada8e__abesite16_abe8e__mis0_head0_seed0_gap0__chr1_179826692_179826702_model.cif
+
+# 底色与页面一致（暖白）
+set bgColor #f7f5f1
+
+# 配色：象牙白 Cas9 / 陶土色 TadA-8e / 灰青 核酸
+color /A:199-1565 #f2ede2
+color /A:1-198  #c4703f
+color /H        #c4703f
+color /B,C,D    #6f9f93
+
+# 分子表面（分辨率越低越细，1.0 更接近 ChimeraX 官方示例，但更慢）
+surface #1/A resolution 1.5
+surface #1/H resolution 1.5
+surface #1/B resolution 1.5
+surface #1/C resolution 1.5
+surface #1/D resolution 1.5
+
+# 只留表面，隐藏原子球
+hide #1
+
+# 柔和光照（含环境光遮蔽）；pixel 分辨率与超采样
+lighting soft
+graphics silhouettes true width 1
+
+# 视角：绕 y 轴旋转 240°，再取景
+turn y 240
+view
+
+# 出图：透明背景请改 transparentBackground true
+save public/images/af3-abe8e-source.png width 2000 height 2000 supersample 3
