@@ -1,0 +1,38 @@
+---
+import { pubLabel, type Lang } from "../data/site";
+interface Props { pubs: any[]; lang: Lang; showYear?: boolean }
+const { pubs, lang, showYear = true } = Astro.props;
+const zh = lang === "zh";
+const notesOf = (p: any) => (p[zh ? "notesZh" : "notesEn"] ?? []) as string[];
+---
+
+<div class="pub-list">
+  {pubs.map((p) => (
+    <article class="pub" class:list={["pub", { "no-year": !showYear }]}>
+      {showYear && <div class="year">{p.year}</div>}
+      <div>
+        <div class="t">
+          {p.authors.replace(/\.$/, "").split(", ").map((a: string, i: number) => (
+            <Fragment>
+              {i > 0 && ", "}
+              {a.startsWith("Meng H") ? (
+                <Fragment><strong>{a}</strong>{p.cofirst && <sup>#</sup>}</Fragment>
+              ) : (
+                a
+              )}
+            </Fragment>
+          ))}
+          . <span style="font-weight:400">"{p.title}"</span>
+        </div>
+        <div class="meta"><em>{p.journal}</em>{p.volume ? `, ${p.volume}` : ""}{p.page ? `, ${p.page}` : ""}.</div>
+        {notesOf(p).length > 0 && (
+          <div class="notes">{notesOf(p).map((n) => <span class="note">{n}</span>)}</div>
+        )}
+        <div class="links">
+          {p.doi && <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">{pubLabel[lang].doi}</a>}
+          {p.doi && <a href={`https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(p.doi)}`} target="_blank" rel="noopener">PubMed</a>}
+        </div>
+      </div>
+    </article>
+  ))}
+</div>

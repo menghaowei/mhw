@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import { href } from "../../data/site";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft && data.lang === "zh"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Base lang="zh" title="博客" description="孟浩巍的博客">
+  <div class="page-title">
+    <h1>博客</h1>
+    <p>实验、代码、读博与带教里想记下来的东西。</p>
+  </div>
+  {posts.length === 0 ? (
+    <p class="empty" style="margin-top:34px">还没有文章，第一篇在写。</p>
+  ) : (
+    <ul class="list" style="margin-top:34px">
+      {posts.map((p) => (
+        <li>
+          <a href={href(`/blog/${p.id}/`)}>
+            <span class="date">{fmt(p.data.date)}</span>
+            <span class="title">{p.data.title}</span>
+          </a>
+          {p.data.summary && <div class="summary">{p.data.summary}</div>}
+        </li>
+      ))}
+    </ul>
+  )}
+</Base>

@@ -1,0 +1,18 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import { href } from "../../../data/site";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft && data.lang === "en"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Base lang="en" title="Blog" description="Notes by Haowei Meng">
+  <div class="page-title">
+    <h1>Blog</h1>
+    <p>Notes on experiments, code and teaching — currently written in Chinese.</p>
+  </div>
+  <p class="empty" style="margin-top:34px">
+    <a href={href("/blog/")}>中文博客 →</a>
+  </p>
+</Base>

@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import PubList from "../../components/PubList.astro";
+import pubs from "../../data/publications.json";
+const years = [...new Set(pubs.map((p: any) => p.year))].sort((a: any, b: any) => b - a);
+---
+
+<Base lang="en" title="Publications" description="Publications by Haowei Meng">
+  <div class="page-title">
+    <h1>Publications</h1>
+    <p>{pubs.length} papers, newest first.</p>
+  </div>
+  {years.map((y: any) => (
+    <section class="year-group">
+      <h3>{y}</h3>
+      <PubList pubs={pubs.filter((p: any) => p.year === y)} lang="en" showYear={false} />
+    </section>
+  ))}
+</Base>

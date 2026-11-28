@@ -1,0 +1,37 @@
+---
+import { BASE, href, nav, profile, routes, type Lang } from "../data/site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const raw = Astro.url.pathname;
+const path = raw.startsWith(BASE) ? raw.slice(BASE.length) || "/" : raw;
+const isEn = path.startsWith("/en");
+const zhPath = isEn ? path.replace(/^\/en/, "") || "/" : path;
+const enPath = isEn ? path : path === "/" ? "/en/" : `/en${path}`;
+const norm = (p: string) => p.replace(/\/+$/, "") || "/";
+
+const items = [
+  { key: "about", label: nav[lang].about, to: routes(lang).about },
+  { key: "cv", label: nav[lang].cv, to: routes(lang).cv },
+  { key: "publications", label: nav[lang].publications, to: routes(lang).publications },
+  { key: "blog", label: nav[lang].blog, to: routes(lang).blog },
+  { key: "contact", label: nav[lang].contact, to: routes(lang).contact },
+];
+---
+
+<header class="site-header">
+  <div class="wrap inner">
+    <a class="brand" href={href(routes(lang).about)}>
+      {lang === "zh" ? profile.nameZh : profile.nameEn}
+      <span>· {lang === "zh" ? "个人主页" : "Personal site"}</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {items.map((it) => (
+        <a href={href(it.to)} aria-current={norm(it.to) === norm(path) ? "page" : undefined}>{it.label}</a>
+      ))}
+      <a class="lang" href={href(isEn ? zhPath : enPath)} aria-label="Switch language">
+        {isEn ? "中文" : "EN"}
+      </a>
+    </nav>
+  </div>
+</header>

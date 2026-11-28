@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import { cv } from "../../data/cv";
+---
+
+<Base lang="en" title="CV" description="Curriculum vitae of Haowei Meng">
+  <div class="page-title">
+    <h1>CV</h1>
+    <p>Education, research experience, honors and service. Email me for the full PDF.</p>
+  </div>
+  {cv.map((s) => (
+    <section class="cv-section" style="margin-top:34px">
+      <h2>{s.en}</h2>
+      {s.items.length === 0 ? (
+        <p class="empty">Being compiled.</p>
+      ) : (
+        s.items.map((i) => (
+          <div class="cv-item">
+            <div class="when">{i.when}</div>
+            <div class="what">
+              <strong>{i.what}</strong>
+              {i.where && <span>{i.where}</span>}
+              {i.note && <span>{i.note}</span>}
+            </div>
+          </div>
+        ))
+      )}
+    </section>
+  ))}
+</Base>

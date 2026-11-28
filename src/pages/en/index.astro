@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import Hero from "../../components/Hero.astro";
+import PubList from "../../components/PubList.astro";
+import { href, routes } from "../../data/site";
+import pubs from "../../data/publications.json";
+const selected = pubs.filter((p: any) => p.selected);
+---
+
+<Base lang="en" title="">
+  <Hero lang="en" />
+
+  <section class="section">
+    <h2>Selected publications</h2>
+    <PubList pubs={selected} lang="en" />
+    <p class="more"><a href={href(routes("en").publications)}>All {pubs.length} publications →</a></p>
+  </section>
+</Base>

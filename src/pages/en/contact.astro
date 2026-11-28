@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import { profile } from "../../data/site";
+---
+
+<Base lang="en" title="Contact" description="Contact information">
+  <div class="page-title">
+    <h1>Contact</h1>
+    <p>Collaboration, review requests and student enquiries are all welcome. Email is the most reliable channel.</p>
+  </div>
+  <section class="cv-section" style="margin-top:34px;max-width:680px">
+    <h2>Get in touch</h2>
+    <div class="cv-item">
+      <div class="when">Email</div>
+      <div class="what"><a href={`mailto:${profile.email}`}>{profile.email}</a></div>
+    </div>
+    <div class="cv-item">
+      <div class="when">GitHub</div>
+      <div class="what"><a href={profile.github}>{profile.github.replace("https://", "")}</a></div>
+    </div>
+    <div class="cv-item">
+      <div class="when">Zhihu</div>
+      <div class="what"><a href={profile.zhihu}>{profile.zhihu.replace("https://", "")}</a></div>
+    </div>
+    <div class="cv-item">
+      <div class="when">Affiliation</div>
+      <div class="what">{profile.roleEn}</div>
+    </div>
+  </section>
+</Base>

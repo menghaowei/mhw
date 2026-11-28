@@ -1,0 +1,255 @@
+[
+  {
+    "year": 2026,
+    "journal": "Nature",
+    "title": "Precise DNA base editing using AlphaFold3-based contact modelling",
+    "authors": "Meng H., Lei Z., Yan Y., Wang L., Zhang S., Rao X., Shao C., Zhang X., Chen K., Yang L., Liu R., Yang G., Shen R., Gu R., Wang X., Wang Y., Lu S., Lv Z., He B., Wen H., Li D., Yi C.",
+    "doi": "10.1038/s41586-026-10794-z",
+    "volume": "656",
+    "issue": "8127",
+    "page": "463-473",
+    "selected": true,
+    "tags": [],
+    "cofirst": true,
+    "notesZh": [
+      "Nature 新闻报道",
+      "Nature Methods 研究亮点"
+    ],
+    "notesEn": [
+      "Featured in Nature News",
+      "Nature Methods Research Highlight"
+    ]
+  },
+  {
+    "year": 2026,
+    "journal": "Nature Biotechnology",
+    "title": "Single-strand deaminase-assisted editing for functional RNA manipulation",
+    "authors": "Zhuang Y., Zhu Q., Wu H., Lin X., Yan Y., Geng P., Yang R., Shen R., Zhang Y., Lei Z., Meng H., Wang A., Cui M., Xiang H., Yi C.",
+    "doi": "10.1038/s41587-025-02956-7",
+    "volume": "",
+    "issue": "",
+    "page": "",
+    "selected": false,
+    "tags": []
+  },
+  {
+    "year": 2024,
+    "journal": "Nature Chemical Biology",
+    "title": "Engineering APOBEC3A deaminase for highly accurate and efficient base editing",
+    "authors": "Yang L., Huo Y., Wang M., Zhang D., Zhang T., Wu H., Rao X., Meng H., Yin S., Mei J., Zhang D., Chen X., Lv J., Liu M., Cheng Y., Guan Y., Feng B., Song G., Yi C., Liu M., Zeng F., Wang L., Li D.",
+    "doi": "10.1038/s41589-024-01595-4",
+    "volume": "20",
+    "issue": "9",
+    "page": "1176-1187",
+    "selected": false,
+    "tags": []
+  },
+  {
+    "year": 2023,
+    "journal": "ACS Chemical Biology",
+    "title": "Chemical and Biological Approaches to Interrogate off-Target Effects of Genome Editing Tools",
+    "authors": "Lei Z., Meng H., Zhuang Y., Zhu Q., Yi C.",
+    "doi": "10.1021/acschembio.2c00836",
+    "volume": "18",
+    "issue": "2",
+    "page": "205-217",
+    "selected": false,
+    "tags": []
+  },
+  {
+    "year": 2023,
+    "journal": "Nature Communications",
+    "title": "Mapping nucleolus-associated chromatin interactions using nucleolus Hi-C reveals pattern of heterochromatin interactions",
+    "authors": "Peng T., Hou Y., Meng H., Cao Y., Wang X., Jia L., Chen Q., Zheng Y., Sun Y., Chen H., Li T., Li C.",
+    "doi": "10.1038/s41467-023-36021-1",
+    "volume": "14",
+    "issue": "1",
+    "page": "",
+    "selected": false,
+    "tags": [],
+    "cofirst": true
+  },
+  {
+    "year": 2023,
+    "journal": "Nature Protocols",
+    "title": "Detect-seq, a chemical labeling and biotin pull-down approach for the unbiased and genome-wide off-target evaluation of programmable cytosine base editors",
+    "authors": "Lei Z., Meng H., Rao X., Zhao H., Yi C.",
+    "doi": "10.1038/s41596-023-00837-4",
+    "volume": "18",
+    "issue": "7",
+    "page": "2221-2255",
+    "selected": true,
+    "tags": []
+  },
+  {
+    "year": 2022,
+    "journal": "Nature",
+    "title": "Mitochondrial base editor induces substantial nuclear off-target mutations",
+    "authors": "Lei Z., Meng H., Liu L., Zhao H., Rao X., Yan Y., Wu H., Liu M., He A., Yi C.",
+    "doi": "10.1038/s41586-022-04836-5",
+    "volume": "606",
+    "issue": "7915",
+    "page": "804-811",
+    "selected": true,
+    "tags": [],
+    "cofirst": true,
+    "notesZh": [
+      "Nature Methods 研究亮点"
+    ],
+    "notesEn": [
+      "Nature Methods Research Highlight"
+    ]
+  },
+  {
+    "year": 2022,
+    "journal": "Nature Biotechnology",
+    "title": "Absolute quantification of single-base m6A methylation in the mammalian transcriptome using GLORI",
+    "authors": "Liu C., Sun H., Yi Y., Shen W., Li K., Xiao Y., Li F., Li Y., Hou Y., Lu B., Liu W., Meng H., Peng J., Yi C., Wang J.",
+    "doi": "10.1038/s41587-022-01487-9",
+    "volume": "41",
+    "issue": "3",
+    "page": "355-366",
+    "selected": false,
+    "tags": []
+  },
+  {
+    "year": 2022,
+    "journal": "Nature Biotechnology",
+    "title": "Re-engineering the adenine deaminase TadA-8e for efficient and specific CRISPR-based cytosine base editing",
+    "authors": "Chen L., Zhu B., Ru G., Meng H., Yan Y., Hong M., Zhang D., Luan C., Zhang S., Wu H., Gao H., Bai S., Li C., Ding R., Xue N., Lei Z., Chen Y., Guan Y., Siwko S., Cheng Y., Song G., Wang L., Yi C., Liu M., Li D.",
+    "doi": "10.1038/s41587-022-01532-7",
+    "volume": "41",
+    "issue": "5",
+    "page": "663-672",
+    "selected": true,
+    "tags": [],
+    "cofirst": true
+  },
+  {
+    "year": 2022,
+    "journal": "Nature Chemical Biology",
+    "title": "Engineering a precise adenine base editor with minimal bystander editing",
+    "authors": "Chen L., Zhang S., Xue N., Hong M., Zhang X., Zhang D., Yang J., Bai S., Huang Y., Meng H., Wu H., Luan C., Zhu B., Ru G., Gao H., Zhong L., Liu M., Liu M., Cheng Y., Yi C., Wang L., Zhao Y., Song G., Li D.",
+    "doi": "10.1038/s41589-022-01163-8",
+    "volume": "19",
+    "issue": "1",
+    "page": "101-110",
+    "selected": true,
+    "tags": []
+  },
+  {
+    "year": 2021,
+    "journal": "Nature Cancer",
+    "title": "Targeting PUS7 suppresses tRNA pseudouridylation and glioblastoma tumorigenesis",
+    "authors": "Cui Q., Yin K., Zhang X., Ye P., Chen X., Chao J., Meng H., Wei J., Roeth D., Li L., Qin Y., Sun G., Zhang M., Klein J., Huynhle M., Wang C., Zhang L., Badie B., Kalkum M., He C., Yi C., Shi Y.",
+    "doi": "10.1038/s43018-021-00238-0",
+    "volume": "2",
+    "issue": "9",
+    "page": "932-949",
+    "selected": false,
+    "tags": []
+  },
+  {
+    "year": 2021,
+    "journal": "Nature Chemical Biology",
+    "title": "Increasing the efficiency and precision of prime editing with guide RNA pairs",
+    "authors": "Zhuang Y., Liu J., Wu H., Zhu Q., Yan Y., Meng H., Chen P.R., Yi C.",
+    "doi": "10.1038/s41589-021-00889-1",
+    "volume": "18",
+    "issue": "1",
+    "page": "29-37",
+    "selected": false,
+    "tags": []
+  },
+  {
+    "year": 2021,
+    "journal": "Nature Communications",
+    "title": "m6Am-seq reveals the dynamic m6Am methylation in the human transcriptome",
+    "authors": "Sun H., Li K., Zhang X., Liu J., Zhang M., Meng H., Yi C.",
+    "doi": "10.1038/s41467-021-25105-5",
+    "volume": "12",
+    "issue": "1",
+    "page": "",
+    "selected": false,
+    "tags": []
+  },
+  {
+    "year": 2021,
+    "journal": "Nature Communications",
+    "title": "Tissue-specific 5-hydroxymethylcytosine landscape of the human genome",
+    "authors": "He B., Zhang C., Zhang X., Fan Y., Zeng H., Liu J., Meng H., Bai D., Peng J., Zhang Q., Tao W., Yi C.",
+    "doi": "10.1038/s41467-021-24425-w",
+    "volume": "12",
+    "issue": "1",
+    "page": "",
+    "selected": false,
+    "tags": []
+  },
+  {
+    "year": 2021,
+    "journal": "Nature Methods",
+    "title": "Detect-seq reveals out-of-protospacer editing and target-strand editing by cytosine base editors",
+    "authors": "Lei Z., Meng H., Lv Z., Liu M., Zhao H., Wu H., Zhang X., Liu L., Zhuang Y., Yin K., Yan Y., Yi C.",
+    "doi": "10.1038/s41592-021-01172-w",
+    "volume": "18",
+    "issue": "6",
+    "page": "643-651",
+    "selected": true,
+    "tags": [],
+    "cofirst": true,
+    "notesZh": [
+      "封面文章"
+    ],
+    "notesEn": [
+      "Cover story"
+    ]
+  },
+  {
+    "year": 2020,
+    "journal": "Molecular Cell",
+    "title": "Landscape and Regulation of m6A and m6Am Methylome across Human and Mouse Tissues",
+    "authors": "Liu J., Li K., Cai J., Zhang M., Zhang X., Xiong X., Meng H., Xu X., Huang Z., Peng J., Fan J., Yi C.",
+    "doi": "10.1016/j.molcel.2019.09.032",
+    "volume": "77",
+    "issue": "2",
+    "page": "426-440.e6",
+    "selected": false,
+    "tags": []
+  },
+  {
+    "year": 2019,
+    "journal": "Nature Chemical Biology",
+    "title": "Differential roles of human PUS10 in miRNA processing and tRNA pseudouridylation",
+    "authors": "Song J., Zhuang Y., Zhu C., Meng H., Lu B., Xie B., Peng J., Li M., Yi C.",
+    "doi": "10.1038/s41589-019-0420-5",
+    "volume": "16",
+    "issue": "2",
+    "page": "160-169",
+    "selected": false,
+    "tags": []
+  },
+  {
+    "year": 2018,
+    "journal": "Journal of the American Chemical Society",
+    "title": "Bisulfite-Free, Nanoscale Analysis of 5-Hydroxymethylcytosine at Single Base Resolution",
+    "authors": "Zeng H., He B., Xia B., Bai D., Lu X., Cai J., Chen L., Zhou A., Zhu C., Meng H., Gao Y., Guo H., He C., Dai Q., Yi C.",
+    "doi": "10.1021/jacs.8b08297",
+    "volume": "140",
+    "issue": "41",
+    "page": "13190-13194",
+    "selected": false,
+    "tags": []
+  },
+  {
+    "year": 2018,
+    "journal": "Nature Chemical Biology",
+    "title": "Genome-wide mapping reveals that deoxyuridine is enriched in the human centromeric DNA",
+    "authors": "Shu X., Liu M., Lu Z., Zhu C., Meng H., Huang S., Zhang X., Yi C.",
+    "doi": "10.1038/s41589-018-0065-9",
+    "volume": "14",
+    "issue": "7",
+    "page": "680-687",
+    "selected": false,
+    "tags": []
+  }
+]

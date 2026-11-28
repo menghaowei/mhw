@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import { profile } from "../data/site";
+---
+
+<Base lang="zh" title="联系" description="联系方式">
+  <div class="page-title">
+    <h1>联系</h1>
+    <p>合作、审稿、学生咨询都欢迎，邮件是最稳的方式。</p>
+  </div>
+  <section class="cv-section" style="margin-top:34px;max-width:680px">
+    <h2>联系方式</h2>
+    <div class="cv-item">
+      <div class="when">Email</div>
+      <div class="what"><a href={`mailto:${profile.email}`}>{profile.email}</a></div>
+    </div>
+    <div class="cv-item">
+      <div class="when">GitHub</div>
+      <div class="what"><a href={profile.github}>{profile.github.replace("https://", "")}</a></div>
+    </div>
+    <div class="cv-item">
+      <div class="when">知乎</div>
+      <div class="what"><a href={profile.zhihu}>{profile.zhihu.replace("https://", "")}</a></div>
+    </div>
+    <div class="cv-item">
+      <div class="when">单位</div>
+      <div class="what">{profile.roleZh}</div>
+    </div>
+  </section>
+</Base>
