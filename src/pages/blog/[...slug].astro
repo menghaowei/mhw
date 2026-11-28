@@ -1,25 +1,142 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { getCollection, render } from "astro:content";
+import { href } from "../../data/site";
+import { readingMinutes, fmtDate } from "../../lib/read";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog", ({ data }) => !data.draft);
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = (await getCollection("blog", ({ data }) => !data.draft))
+    .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, older: posts[i - 1] ?? null, newer: posts[i + 1] ?? null },
+  }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const { post, older, newer } = Astro.props;
+const { Content, headings } = await render(post);
+const zh = post.data.lang === "zh";
+const toc = headings.filter((h) => h.depth === 2);
+const numbered = post.data.numbered && toc.length >= 2;
+const minutes = readingMinutes(post.body);
 ---
 
 <Base lang={post.data.lang} title={post.data.title} description={post.data.summary}>
-  <article style="max-width:680px;margin:0 auto">
-    <div class="page-title">
-      <h1>{post.data.title}</h1>
-      <p>{fmt(post.data.date)}{post.data.summary ? ` · ${post.data.summary}` : ""}</p>
-    </div>
-    <div class="prose" style="margin-top:28px">
-      <Content />
+  <div class="progress" data-progress aria-hidden="true"></div>
+
+  <article class="post">
+    <header class="post-head">
+      <h1 class="post-title">{post.data.title}</h1>
+      <div class="post-meta">
+        <time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date, zh ? "zh" : "en")}</time>
+        <span>{minutes} {zh ? "分钟阅读" : "min read"}</span>
+        {post.data.updated && <span>{zh ? "更新于" : "Updated"} {fmtDate(post.data.updated, zh ? "zh" : "en")}</span>}
+        {post.data.tags.length > 0 && (
+          <span class="post-tags">
+            {post.data.tags.map((t) => <span>{t}</span>)}
+          </span>
+        )}
+      </div>
+    </header>
+
+    {toc.length >= 2 && (
+      <details class="toc-mobile">
+        <summary>{zh ? "目录" : "Contents"}（{toc.length}）</summary>
+        <ol>
+          {toc.map((h, i) => (
+            <li>
+              <a href={`#${h.slug}`}>
+                {numbered && <span class="toc-num">{String(i + 1).padStart(2, "0")}</span>}
+                <span>{h.text}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    )}
+
+    <div class="post-body">
+      <div class:list={["post-main", { numbered }]}>
+        <div class="prose">
+          <Content />
+        </div>
+
+        <nav class="post-nav" aria-label={zh ? "文章导航" : "Post navigation"}>
+          {older ? (
+            <a href={href(`/blog/${older.id}/`)}>
+              <span class="label">{zh ? "更早" : "Older"}</span>
+              <span class="t">{older.data.title}</span>
+            </a>
+          ) : <span></span>}
+          {newer ? (
+            <a class="next" href={href(`/blog/${newer.id}/`)}>
+              <span class="label">{zh ? "更新" : "Newer"}</span>
+              <span class="t">{newer.data.title}</span>
+            </a>
+          ) : <span></span>}
+        </nav>
+      </div>
+
+      {toc.length >= 2 && (
+        <aside class="post-toc" aria-label={zh ? "本页目录" : "On this page"}>
+          <div class="toc-label">{zh ? "本页目录" : "On this page"}</div>
+          <ol>
+            {toc.map((h, i) => (
+              <li>
+                <a href={`#${h.slug}`} data-toc-link={h.slug}>
+                  {numbered && <span class="toc-num">{String(i + 1).padStart(2, "0")}</span>}
+                  <span>{h.text}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      )}
     </div>
   </article>
+
+  <dialog class="lightbox" id="lightbox">
+    <img alt="" />
+  </dialog>
+
+  <script>
+    const bar = document.querySelector("[data-progress]");
+    const links = Array.from(document.querySelectorAll("[data-toc-link]"));
+    const targets = links.map((l) => document.getElementById(l.getAttribute("data-toc-link"))).filter(Boolean);
+    let raf = 0;
+
+    const update = () => {
+      raf = 0;
+      if (bar) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = max > 0 ? `${Math.min(100, (window.scrollY / max) * 100)}%` : "0";
+      }
+      let current = -1;
+      targets.forEach((t, i) => {
+        if (t.getBoundingClientRect().top <= 140) current = i;
+      });
+      if (current < 0) current = 0;
+      links.forEach((l, i) => l.setAttribute("aria-current", i === current ? "true" : "false"));
+    };
+
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    update();
+
+    const dialog = document.getElementById("lightbox");
+    if (dialog instanceof HTMLDialogElement) {
+      const img = dialog.querySelector("img");
+      document.querySelectorAll(".prose img").forEach((el) => {
+        el.addEventListener("click", () => {
+          if (img instanceof HTMLImageElement) {
+            img.src = el.getAttribute("src") || "";
+            img.alt = el.getAttribute("alt") || "";
+          }
+          dialog.showModal();
+        });
+      });
+      dialog.addEventListener("click", () => dialog.close());
+    }
+  </script>
 </Base>

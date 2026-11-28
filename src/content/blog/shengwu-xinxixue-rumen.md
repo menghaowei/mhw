@@ -4,6 +4,7 @@ date: 2026-11-28
 summary: 从大三开始学到现在快十年，踩过的坑和攒下的经验：目标、Linux、服务器、Python、统计、生物背景，最后重复一篇经典文献。
 tags: [生物信息学, 入门, 学习方法]
 lang: zh
+numbered: true
 draft: false
 ---
 
