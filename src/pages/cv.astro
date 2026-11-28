@@ -1,30 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
-import { cv } from "../data/cv";
+import CvList from "../components/CvList.astro";
 ---
 
-<Base lang="zh" title="简历" description="孟浩巍的学术简历">
+<Base lang="zh" title="简历" description="孟浩巍的学术简历：学历、研究经历、荣誉与科研项目">
   <div class="page-title">
     <h1>简历</h1>
-    <p>学历、研究经历、荣誉与学术服务。需要完整 PDF 版可以发邮件。</p>
+    <p>学历、研究经历、荣誉与科研项目。需要完整 PDF 版可以发邮件。</p>
   </div>
-  {cv.map((s) => (
-    <section class="cv-section" style="margin-top:34px">
-      <h2>{s.zh}</h2>
-      {s.items.length === 0 ? (
-        <p class="empty">内容整理中。</p>
-      ) : (
-        s.items.map((i) => (
-          <div class="cv-item">
-            <div class="when">{i.when}</div>
-            <div class="what">
-              <strong>{i.what}</strong>
-              {i.where && <span>{i.where}</span>}
-              {i.note && <span>{i.note}</span>}
-            </div>
-          </div>
-        ))
-      )}
-    </section>
-  ))}
+  <CvList lang="zh" />
 </Base>
