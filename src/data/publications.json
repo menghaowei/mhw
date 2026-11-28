@@ -12,12 +12,24 @@
     "tags": [],
     "cofirst": true,
     "notesZh": [
-      "Nature 新闻报道",
-      "Nature Methods 研究亮点"
+      {
+        "text": "Nature 新闻报道",
+        "href": "https://doi.org/10.1038/d41586-026-02042-1"
+      },
+      {
+        "text": "Nature Methods 研究亮点",
+        "href": "https://doi.org/10.1038/s41592-026-03230-7"
+      }
     ],
     "notesEn": [
-      "Featured in Nature News",
-      "Nature Methods Research Highlight"
+      {
+        "text": "Featured in Nature News",
+        "href": "https://doi.org/10.1038/d41586-026-02042-1"
+      },
+      {
+        "text": "Nature Methods Research Highlight",
+        "href": "https://doi.org/10.1038/s41592-026-03230-7"
+      }
     ]
   },
   {
@@ -94,10 +106,16 @@
     "tags": [],
     "cofirst": true,
     "notesZh": [
-      "Nature Methods 研究亮点"
+      {
+        "text": "Nature Methods 研究亮点",
+        "href": "https://doi.org/10.1038/s41592-022-01532-0"
+      }
     ],
     "notesEn": [
-      "Nature Methods Research Highlight"
+      {
+        "text": "Nature Methods Research Highlight",
+        "href": "https://doi.org/10.1038/s41592-022-01532-0"
+      }
     ]
   },
   {

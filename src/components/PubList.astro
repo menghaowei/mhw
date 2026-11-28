@@ -3,7 +3,7 @@ import { pubLabel, type Lang } from "../data/site";
 interface Props { pubs: any[]; lang: Lang; showYear?: boolean }
 const { pubs, lang, showYear = true } = Astro.props;
 const zh = lang === "zh";
-const notesOf = (p: any) => (p[zh ? "notesZh" : "notesEn"] ?? []) as string[];
+const notesOf = (p: any) => (p[zh ? "notesZh" : "notesEn"] ?? []) as any[];
 ---
 
 <div class="pub-list">
@@ -26,7 +26,15 @@ const notesOf = (p: any) => (p[zh ? "notesZh" : "notesEn"] ?? []) as string[];
         </div>
         <div class="meta"><em>{p.journal}</em>{p.volume ? `, ${p.volume}` : ""}{p.page ? `, ${p.page}` : ""}.</div>
         {notesOf(p).length > 0 && (
-          <div class="notes">{notesOf(p).map((n) => <span class="note">{n}</span>)}</div>
+          <div class="notes">
+            {notesOf(p).map((n) =>
+              typeof n === "string" ? (
+                <span class="note">{n}</span>
+              ) : (
+                <a class="note" href={n.href} target="_blank" rel="noopener">{n.text}</a>
+              )
+            )}
+          </div>
         )}
         <div class="links">
           {p.doi && <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">{pubLabel[lang].doi}</a>}
