@@ -4,13 +4,14 @@ import Hero from "../../components/Hero.astro";
 import PubList from "../../components/PubList.astro";
 import { href, routes } from "../../data/site";
 import pubs from "../../data/publications.json";
-const selected = pubs.filter((p: any) => p.selected).slice(0, 3);
+const latestDoi = "10.1038/s41586-026-10794-z";
+const selected = pubs.filter((p: any) => p.selected && p.doi !== latestDoi).slice(0, 3);
 ---
 
 <Base lang="en" title="">
   <Hero lang="en" />
 
-  <section class="section">
+  <section class="section flush">
     <h2>Selected publications</h2>
     <PubList pubs={selected} lang="en" />
     <p class="more"><a href={href(routes("en").publications)}>All {pubs.length} publications →</a></p>
