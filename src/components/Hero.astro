@@ -10,12 +10,16 @@ const latest = (pubs as any[]).find((p) => p.doi === "10.1038/s41586-026-10794-z
 const statement = zh
   ? "一个碱基编辑器进入细胞以后，到底改了哪里，改错了多少。为了回答它，我做测序方法、做蛋白工程，也做模型。"
   : "What a base editor actually changes inside a cell — and how much it gets wrong. Answering it means sequencing methods, protein engineering and models.";
+
+const credit = zh
+  ? "AlphaFold3 模型 · ABE8e（Cas9(D10A) + TadA-8e）· chr1:179,826,692–179,826,702 · ChimeraX 1.9 · 环境光遮蔽"
+  : "AlphaFold3 model · ABE8e (Cas9(D10A) + TadA-8e) · chr1:179,826,692–179,826,702 · ChimeraX 1.9 · ambient occlusion";
 ---
 
 <section class="hero-protein">
   <img class="art" src={`${BASE}/images/af3-abe8e.webp`} alt={zh
-    ? "AlphaFold3 预测的 ABE8e 复合物：Cas9(D10A) 与 TadA-8e 脱氨酶、sgRNA 和靶 DNA；白色为 Cas9，橙色为 TadA-8e，青绿为核酸"
-    : "AlphaFold3 model of the ABE8e complex: Cas9(D10A) with the TadA-8e deaminase, sgRNA and target DNA; ivory Cas9, orange TadA-8e, teal nucleic acids"} width="1400" height="1400" fetchpriority="high" decoding="async" />
+    ? "AlphaFold3 预测的 ABE8e 复合物表面：Cas9(D10A) 与 TadA-8e 脱氨酶、sgRNA 和靶 DNA；象牙白为 Cas9，陶土色为 TadA-8e，灰青为核酸"
+    : "AlphaFold3 surface of the ABE8e complex: Cas9(D10A) with the TadA-8e deaminase, sgRNA and target DNA; ivory Cas9, terracotta TadA-8e, grey-teal nucleic acids"} width="1500" height="1500" fetchpriority="high" decoding="async" />
   <div class="fade" aria-hidden="true"></div>
 
   <div class="hero-inner">
@@ -41,7 +45,5 @@ const statement = zh
     </p>
   </div>
 
-  <span class="credit">{zh
-    ? "AlphaFold3 模型 · ABE8e（Cas9(D10A) + TadA-8e）· chr1:179,826,692–179,826,702 · ChimeraX 1.9 渲染"
-    : "AlphaFold3 model · ABE8e (Cas9(D10A) + TadA-8e) · chr1:179,826,692–179,826,702 · rendered in ChimeraX 1.9"}</span>
+  <span class="credit">{credit}</span>
 </section>
