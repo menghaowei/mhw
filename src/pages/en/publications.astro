@@ -2,18 +2,19 @@
 import Base from "../../layouts/Base.astro";
 import PubList from "../../components/PubList.astro";
 import pubs from "../../data/publications.json";
-const years = [...new Set(pubs.map((p: any) => p.year))].sort((a: any, b: any) => b - a);
+const sorted = [...pubs].sort((a: any, b: any) => b.year - a.year);
 ---
 
-<Base lang="en" title="Publications" description="Publications by Haowei Meng">
+<Base lang="en" title="Publications" description="Publications by Haowei Meng: base editing, off-target detection and epitranscriptomics.">
   <div class="page-title">
     <h1>Publications</h1>
-    <p>{pubs.length} papers, newest first.</p>
+    <p>{pubs.length} papers, newest first. My name is underlined; <sup>#</sup> marks co-first authorship.</p>
   </div>
-  {years.map((y: any) => (
-    <section class="year-group">
-      <h3>{y}</h3>
-      <PubList pubs={pubs.filter((p: any) => p.year === y)} lang="en" showYear={false} />
-    </section>
-  ))}
+  <section class="section" style="border-top:0">
+    <PubList pubs={sorted} lang="en" />
+    <div class="endnote">
+      <span>Need full texts or the complete CV?</span>
+      <a class="btn" href="mailto:meng_howard@126.com">Email me</a>
+    </div>
+  </section>
 </Base>

@@ -11,11 +11,11 @@ const enPath = isEn ? path : path === "/" ? "/en/" : `/en${path}`;
 const norm = (p: string) => p.replace(/\/+$/, "") || "/";
 
 const items = [
-  { key: "about", label: nav[lang].about, to: routes(lang).about },
-  { key: "cv", label: nav[lang].cv, to: routes(lang).cv },
-  { key: "publications", label: nav[lang].publications, to: routes(lang).publications },
-  { key: "blog", label: nav[lang].blog, to: routes(lang).blog },
-  { key: "contact", label: nav[lang].contact, to: routes(lang).contact },
+  { label: nav[lang].about, to: routes(lang).about },
+  { label: nav[lang].cv, to: routes(lang).cv },
+  { label: nav[lang].publications, to: routes(lang).publications },
+  { label: nav[lang].blog, to: routes(lang).blog },
+  { label: nav[lang].contact, to: routes(lang).contact },
 ];
 ---
 
@@ -29,9 +29,11 @@ const items = [
       {items.map((it) => (
         <a href={href(it.to)} aria-current={norm(it.to) === norm(path) ? "page" : undefined}>{it.label}</a>
       ))}
-      <a class="lang" href={href(isEn ? zhPath : enPath)} aria-label="Switch language">
-        {isEn ? "中文" : "EN"}
-      </a>
+      <span class="lang-group" role="group" aria-label="Language">
+        <a href={href(zhPath)} aria-current={!isEn ? "page" : undefined} lang="zh-CN">中文</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href={href(enPath)} aria-current={isEn ? "page" : undefined} lang="en">EN</a>
+      </span>
     </nav>
   </div>
 </header>

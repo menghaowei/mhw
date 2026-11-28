@@ -10,22 +10,42 @@ interface Props {
   description?: string;
 }
 const { lang, title, description } = Astro.props;
-const fullTitle = title === "" ? `${profile.nameZh} / ${profile.nameEn}` : `${title} · ${lang === "zh" ? profile.nameZh : profile.nameEn}`;
+const zh = lang === "zh";
+const fullTitle = title === "" ? `${profile.nameZh} / ${profile.nameEn}` : `${title} · ${zh ? profile.nameZh : profile.nameEn}`;
+const desc = description ?? (zh
+  ? "孟浩巍，上海交通大学药学院长聘副教授。研究基因编辑器的精确性与安全性、脱氧核糖核酸碱基编辑与表观转录组。"
+  : "Haowei Meng is an associate professor at the School of Pharmacy, Shanghai Jiao Tong University, working on genome editing and epitranscriptomics.");
+const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://menghaowei.github.io").href;
 ---
 
 <!doctype html>
-<html lang={lang === "zh" ? "zh-CN" : "en"}>
+<html lang={zh ? "zh-CN" : "en"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    {description && <meta name="description" content={description} />}
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" href={`${BASE}/favicon.svg`} type="image/svg+xml" />
-    <link rel="alternate" hreflang="zh-CN" href={Astro.url.href} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0f10" media="(prefers-color-scheme: dark)" />
+    <link rel="alternate" hreflang="zh-CN" href={canonical} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={zh ? profile.nameZh : profile.nameEn} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(`${BASE}/og.jpg`, Astro.site ?? "https://menghaowei.github.io").href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="profile:first_name" content={zh ? "浩巍" : "Haowei"} />
+    <meta name="profile:last_name" content={zh ? "孟" : "Meng"} />
   </head>
   <body>
+    <a class="skip" href="#main">{zh ? "跳到正文" : "Skip to content"}</a>
     <Header lang={lang} />
-    <main class="wrap">
+    <main id="main" class="wrap">
       <slot />
     </main>
     <Footer lang={lang} />

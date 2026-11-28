@@ -21,14 +21,19 @@ const themes = interests[zh ? "zh" : "en"];
       <div class="bio"><p>{bio}</p></div>
       <ul class="tags">{themes.map((t) => <li>{t}</li>)}</ul>
       <div class="actions">
-        <a class="btn primary" href={href(routes(lang).publications)}>{zh ? "查看论文" : "Publications"}</a>
+        <a class="btn primary" href={href(routes(lang).publications)}>{zh ? "查看论文" : "Read publications"}</a>
         <a class="btn" href={href(routes(lang).cv)}>{zh ? "简历" : "CV"}</a>
-        {profile.scholar && <a class="btn" href={profile.scholar}>Scholar</a>}
-        <a class="btn" href={`mailto:${profile.email}`}>{zh ? "邮件" : "Email"}</a>
       </div>
+      <p class="inline-links">
+        {profile.scholar && <a href={profile.scholar} target="_blank" rel="noopener">Google Scholar</a>}
+        {profile.scholar && " · "}
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        {zh ? " · " : " · "}
+        <a href={profile.github} target="_blank" rel="noopener">GitHub</a>
+      </p>
     </div>
     <div class="portrait">
-      <img src={`${BASE}/avatar.jpg`} alt={zh ? profile.nameZh : profile.nameEn} width="480" height="480" />
+      <img src={`${BASE}/avatar.jpg`} alt={zh ? profile.nameZh : profile.nameEn} width="352" height="352" />
     </div>
   </div>
 </section>

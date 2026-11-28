@@ -4,7 +4,7 @@ import Hero from "../../components/Hero.astro";
 import PubList from "../../components/PubList.astro";
 import { href, routes } from "../../data/site";
 import pubs from "../../data/publications.json";
-const selected = pubs.filter((p: any) => p.selected);
+const selected = pubs.filter((p: any) => p.selected).slice(0, 3);
 ---
 
 <Base lang="en" title="">
