@@ -5,43 +5,39 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const zh = lang === "zh";
 
-const bio = zh
-  ? "我的问题很小：一个碱基编辑器进入细胞以后，到底改了哪里，改错了多少。为了回答它，我做测序方法、做蛋白工程，也做模型。"
-  : "My question is narrow: once a base editor enters a cell, what did it actually change, and how much did it get wrong. Answering it means sequencing methods, protein engineering and models.";
-
 const latest = (pubs as any[]).find((p) => p.doi === "10.1038/s41586-026-10794-z") ?? (pubs as any[])[0];
+
+const statement = zh
+  ? "一个碱基编辑器进入细胞以后，到底改了哪里，改错了多少。为了回答它，我做测序方法、做蛋白工程，也做模型。"
+  : "What a base editor actually changes inside a cell — and how much it gets wrong. Answering it means sequencing methods, protein engineering and models.";
 ---
 
-<section class="hero">
-  <div class="masthead">
-    <span>{zh ? "上海交通大学 药学院" : "School of Pharmacy, Shanghai Jiao Tong University"}</span>
-    <span>{zh ? "长聘教轨副教授" : "Tenure-Track Associate Professor"}</span>
-  </div>
+<section class="hero-photo">
+  <picture>
+    <source media="(max-width: 720px)" srcset={`${BASE}/images/ridge-mobile.jpg`} />
+    <img src={`${BASE}/images/ridge.jpg`} alt="" width="1800" height="1012" fetchpriority="high" decoding="async" />
+  </picture>
 
-  <div class="hero-main">
-    <div class="hero-text">
-      <h1 class="name">{zh ? "孟浩巍" : "Haowei Meng"}</h1>
-      <p class="descriptor">{zh ? "基因编辑、碱基编辑与脱靶检测" : "Genome editing, base editing, off-target detection"}</p>
-      <p class="bio">{bio}</p>
-      <div class="actions">
-        <a class="btn primary" href={href(routes(lang).publications)}>{zh ? "查看论文" : "Read publications"}</a>
-        <a class="btn" href={href(routes(lang).cv)}>{zh ? "简历" : "CV"}</a>
-        <span class="inline-links">
-          {profile.scholar && <a href={profile.scholar} target="_blank" rel="noopener">Google Scholar</a>}
-          <a href={`mailto:${profile.email}`}>{zh ? "邮件" : "Email"}</a>
-          <a href={profile.github} target="_blank" rel="noopener">GitHub</a>
-        </span>
-      </div>
+  <div class="hero-inner">
+    <p class="mast">
+      <span>{zh ? "上海交通大学 药学院" : "School of Pharmacy, Shanghai Jiao Tong University"}</span>
+      <span>{zh ? "长聘教轨副教授" : "Tenure-Track Associate Professor"}</span>
+    </p>
+    <h1 class="name">{zh ? "孟浩巍" : "Haowei Meng"}</h1>
+    <p class="statement">{statement}</p>
+    <div class="actions">
+      <a class="btn primary" href={href(routes(lang).publications)}>{zh ? "查看论文" : "Read publications"}</a>
+      <a class="btn ghost" href={href(routes(lang).cv)}>{zh ? "简历" : "CV"}</a>
+      <span class="inline-links">
+        {profile.scholar && <a href={profile.scholar} target="_blank" rel="noopener">Google Scholar</a>}
+        <a href={`mailto:${profile.email}`}>{zh ? "邮件" : "Email"}</a>
+      </span>
     </div>
-    <figure class="portrait">
-      <img src={`${BASE}/avatar.jpg`} alt={zh ? profile.nameZh : profile.nameEn} width="240" height="300" />
-    </figure>
+    <p class="latest">
+      <span class="mark">{zh ? "最近" : "Latest"}</span>
+      <cite>{latest.journal}</cite> {latest.year}
+      <a href={`https://doi.org/${latest.doi}`} target="_blank" rel="noopener">{latest.title}</a>
+    </p>
   </div>
-
-  <p class="hero-foot">
-    <span class="mark">{zh ? "最近" : "Latest"}</span>
-    <cite>{latest.journal}</cite> {latest.year}
-    <span class="sep" aria-hidden="true"></span>
-    <a href={`https://doi.org/${latest.doi}`} target="_blank" rel="noopener">{latest.title}</a>
-  </p>
+  <span class="credit">Huangshan, 2014 · Chi King · CC BY 2.0</span>
 </section>

@@ -2,38 +2,31 @@
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import PubList from "../components/PubList.astro";
-import { BASE, href, routes } from "../data/site";
+import { href, routes } from "../data/site";
 import pubs from "../data/publications.json";
 const latestDoi = "10.1038/s41586-026-10794-z";
 const selected = pubs.filter((p: any) => p.selected && p.doi !== latestDoi).slice(0, 3);
 ---
 
-<Base lang="zh" title="">
+<Base lang="zh" title="" full>
   <Hero lang="zh" />
 
-  <section class="section research-section">
-    <div class="research">
-      <div class="research-text">
+  <div class="wrap">
+    <section class="section flush research-section">
+      <div class="research">
         <h2>脱靶位点长什么样</h2>
-        <p>基因编辑器的特异性，一半由蛋白与 DNA 的接触决定。ContactSeek 把 AlphaFold3 预测的接触概率，和全基因组脱靶测序的信号对齐，给每个 Cas 残基的接触变化排一个次序——排在前面的几位，就是决定特异性的那几位。</p>
-        <p>在 Cas9–TadA 腺嘌呤碱基编辑器上，按这份次序改造出来的变异体，特异性超过了此前报道的高保真编辑器；同一套框架也迁移到了 Cas12a 的胞嘧啶编辑器。</p>
-        <p class="source-link"><a href="https://doi.org/10.1038/s41586-026-10794-z" target="_blank" rel="noopener">Nature 2026 · 阅读原文</a></p>
+        <div class="research-body">
+          <p>基因编辑器的特异性，一半由蛋白与 DNA 的接触决定。ContactSeek 把 AlphaFold3 预测的接触概率，和全基因组脱靶测序的信号对齐，给每个 Cas 残基的接触变化排一个次序——排在前面的几位，就是决定特异性的那几位。</p>
+          <p>在 Cas9–TadA 腺嘌呤碱基编辑器上，按这份次序改造出来的变异体，特异性超过了此前报道的高保真编辑器；同一套框架也迁移到了 Cas12a 的胞嘧啶编辑器。</p>
+          <p class="source-link"><a href="https://doi.org/10.1038/s41586-026-10794-z" target="_blank" rel="noopener">Nature 2026 · 阅读原文</a></p>
+        </div>
       </div>
-      <figure class="plate">
-        <span class="plate-src">Nature 2026 · Fig. 1d</span>
-        <img src={`${BASE}/figures/contactseek-circos.webp`} alt="ContactSeek 检测到的全基因组脱靶位点分布：Circos 图，外圈为染色体，内圈红色点表示不同细胞与 sgRNA 下的脱靶位点" width="680" height="754" loading="lazy" decoding="async" />
-      </figure>
-    </div>
+    </section>
 
-    <figure class="plate wide">
-      <span class="plate-src">Nature 2026 · Fig. 1a</span>
-      <img src={`${BASE}/figures/contactseek-workflow.webp`} alt="ContactSeek 流程：脱靶测序与 AlphaFold3 预测结合，提取接触概率差异，排序候选残基，再回到实验验证" width="1180" height="484" loading="lazy" decoding="async" />
-    </figure>
-  </section>
-
-  <section class="section">
-    <h2>代表性论文</h2>
-    <PubList pubs={selected} lang="zh" />
-    <p class="more"><a href={href(routes("zh").publications)}>全部 {pubs.length} 篇 →</a></p>
-  </section>
+    <section class="section">
+      <h2>代表性论文</h2>
+      <PubList pubs={selected} lang="zh" />
+      <p class="more"><a href={href(routes("zh").publications)}>全部 {pubs.length} 篇 →</a></p>
+    </section>
+  </div>
 </Base>

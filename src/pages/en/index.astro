@@ -8,12 +8,25 @@ const latestDoi = "10.1038/s41586-026-10794-z";
 const selected = pubs.filter((p: any) => p.selected && p.doi !== latestDoi).slice(0, 3);
 ---
 
-<Base lang="en" title="">
+<Base lang="en" title="" full>
   <Hero lang="en" />
 
-  <section class="section flush">
-    <h2>Selected publications</h2>
-    <PubList pubs={selected} lang="en" />
-    <p class="more"><a href={href(routes("en").publications)}>All {pubs.length} publications →</a></p>
-  </section>
+  <div class="wrap">
+    <section class="section flush research-section">
+      <div class="research">
+        <h2>What an off-target site looks like</h2>
+        <div class="research-body">
+          <p>Half of an editor's specificity comes from how its protein touches DNA. ContactSeek lines up the contact probability AlphaFold3 predicts with genome-wide off-target sequencing, then ranks every Cas residue by how its contacts change — the ones at the top are the residues that decide specificity.</p>
+          <p>On a Cas9–TadA adenine base editor, variants built from that ranking beat the high-fidelity editors reported so far; the same framework carried over to a Cas12a cytosine editor.</p>
+          <p class="source-link"><a href="https://doi.org/10.1038/s41586-026-10794-z" target="_blank" rel="noopener">Nature 2026 · Read the paper</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Selected publications</h2>
+      <PubList pubs={selected} lang="en" />
+      <p class="more"><a href={href(routes("en").publications)}>All {pubs.length} publications →</a></p>
+    </section>
+  </div>
 </Base>

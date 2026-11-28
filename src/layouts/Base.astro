@@ -9,8 +9,9 @@ interface Props {
   title: string;
   description?: string;
   wide?: boolean;
+  full?: boolean;
 }
-const { lang, title, description, wide = false } = Astro.props;
+const { lang, title, description, wide = false, full = false } = Astro.props;
 const zh = lang === "zh";
 const fullTitle = title === "" ? `${profile.nameZh} / ${profile.nameEn}` : `${title} · ${zh ? profile.nameZh : profile.nameEn}`;
 const desc = description ?? (zh
@@ -46,7 +47,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://menghaowei.
   <body>
     <a class="skip" href="#main">{zh ? "跳到正文" : "Skip to content"}</a>
     <Header lang={lang} />
-    <main id="main" class:list={["wrap", { wide }]}>
+    <main id="main" class:list={["wrap", { wide, full }]}>
       <slot />
     </main>
     <Footer lang={lang} />
